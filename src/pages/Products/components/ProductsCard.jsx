@@ -1,11 +1,12 @@
 import { Col, Row } from 'react-bootstrap';
 import ProductCard from "../../../components/ui/ProductCard";
+import { ProductGridSkeleton } from "../../../components/ui/SkeletonLoader";
 
 const PRODUCTS_PER_PAGE = 12;
 
 const ProductsCard = ({ products = [], loading, error }) => {
     if (loading) {
-        return <p className="text-center my-5">Loading products...</p>;
+        return <ProductGridSkeleton count={12} />;
     }
 
     if (error) {

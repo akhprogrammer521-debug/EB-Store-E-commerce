@@ -8,10 +8,11 @@ import 'swiper/css/pagination';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Container, Row, Col } from 'react-bootstrap';
 import LeftSection from '../components/LeftSection';
+import { HeroSkeleton } from '../../../components/ui/SkeletonLoader';
 
 const HeroSwiper = ({ products, loading, error }) => {
     if (loading) {
-        return <p className="text-center my-5">Loading featured products...</p>;
+        return <HeroSkeleton />;
     }
 
     if (error || products.length === 0) {

@@ -331,6 +331,119 @@ ul li a , ul p {
   width: 4.5rem;
 }
 
+.skeleton-block {
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  background: linear-gradient(90deg, #edf2f5 25%, #f9fbfc 50%, #edf2f5 75%);
+  background-size: 200% 100%;
+  border-radius: 0.5rem;
+  display: block;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-product-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.skeleton-product-image {
+  aspect-ratio: 1;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.skeleton-line {
+  height: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.skeleton-line-title {
+  max-width: 78%;
+}
+
+.skeleton-line-price {
+  height: 1rem;
+  max-width: 35%;
+}
+
+.skeleton-line-rating {
+  max-width: 52%;
+}
+
+.skeleton-product-button,
+.skeleton-featured-button,
+.skeleton-details-button {
+  height: 2.75rem;
+  margin-top: auto;
+  width: 100%;
+}
+
+.skeleton-hero-title {
+  height: 2.75rem;
+  max-width: 80%;
+}
+
+.skeleton-hero-button {
+  height: 2.75rem;
+  width: 7rem;
+}
+
+.skeleton-hero-image {
+  height: 340px;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.skeleton-featured-card {
+  min-height: 320px;
+}
+
+.skeleton-featured-image {
+  flex: 0 0 42%;
+  height: 230px;
+}
+
+.skeleton-featured-button {
+  max-width: 14rem;
+}
+
+.skeleton-featured-side {
+  min-height: 145px;
+}
+
+.skeleton-side-image {
+  flex: 0 0 32%;
+  height: 110px;
+}
+
+.skeleton-details-image {
+  height: 450px;
+  width: 100%;
+}
+
+.skeleton-details-title {
+  height: 1.5rem;
+  max-width: 80%;
+}
+
+.skeleton-details-description {
+  height: 6rem;
+  width: 100%;
+}
+
+.skeleton-details-button {
+  max-width: 12rem;
+}
+
 .product-detail-image {
   max-height: 450px;
   object-fit: contain;
@@ -976,6 +1089,25 @@ ul li a , ul p {
     overflow-wrap: anywhere;
   }
 
+  .skeleton-hero-image {
+    height: 260px;
+  }
+
+  .skeleton-featured-card {
+    align-items: stretch !important;
+    flex-direction: column;
+  }
+
+  .skeleton-featured-image {
+    flex-basis: auto;
+    height: 200px;
+    width: 100%;
+  }
+
+  .skeleton-featured-button {
+    max-width: none;
+  }
+
   .newsletter-card {
     align-items: stretch !important;
     flex-direction: column;
@@ -1069,6 +1201,10 @@ ul li a , ul p {
 
   .product-detail-image {
     max-height: 280px;
+  }
+
+  .skeleton-details-image {
+    height: 280px;
   }
 
   .product-meta-row {
@@ -1196,6 +1332,10 @@ button:not(:disabled):active,
   [data-aos] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .skeleton-block {
+    animation: none;
   }
 
   .product-card:hover,

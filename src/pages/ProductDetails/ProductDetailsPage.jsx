@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import PageLayout from "../../Layout";
 import ProductDetailSection from "./components/ProductDetailSection";
 import { useProduct, useProducts } from "../../hooks/useProducts";
+import { ProductDetailsSkeleton } from "../../components/ui/SkeletonLoader";
 const ProductDetailsPage = () => {
     const [searchParams] = useSearchParams();
     const productId = searchParams.get('id') || '1';
@@ -12,7 +13,7 @@ const ProductDetailsPage = () => {
     return (
         <PageLayout>
             <Container className="my-5" data-aos="fade-up">
-                {loading && <p className="text-center my-5">Loading product...</p>}
+                {loading && <ProductDetailsSkeleton />}
                 {!loading && error && <p className="text-center text-danger my-5">{error}</p>}
                 {!loading && !error && product && (
                     <ProductDetailSection product={product} relatedProducts={relatedRequest.products.filter(({ id }) => id !== product.id)} />

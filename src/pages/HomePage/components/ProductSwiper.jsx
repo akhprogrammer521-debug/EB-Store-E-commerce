@@ -12,10 +12,15 @@ import {
     Keyboard
 } from 'swiper/modules'
 import ProductCard from './ProductsSection';
+import { ProductGridSkeleton } from '../../../components/ui/SkeletonLoader';
 
 const ProductSwiper = ({ products, loading, error }) => {
     if (loading) {
-        return <p className="text-center my-5">Loading products...</p>;
+        return (
+            <Container className="my-5">
+                <ProductGridSkeleton count={3} />
+            </Container>
+        );
     }
 
     if (error) {

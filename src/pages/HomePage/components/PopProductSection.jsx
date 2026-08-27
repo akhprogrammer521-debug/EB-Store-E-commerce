@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import ProductCard from "../../../components/ui/ProductCard";
 import { useProducts } from '../../../hooks/useProducts';
+import { ProductGridSkeleton } from '../../../components/ui/SkeletonLoader';
 
 const categories = [
     { label: 'All', value: 'all' },
@@ -49,8 +50,9 @@ const PopProductSection = ({ products: homeProducts, loading: homeLoading, error
                 </div>
             </Container>
             <Container className="" data-aos="fade-up">
-                <Row className="g-4">
-                    {loading && <p className="text-center">Loading products...</p>}
+                {loading && <ProductGridSkeleton count={8} lg={3} />}
+                {!loading && (
+                    <Row className="g-4">
                     {!loading && error && <p className="text-center text-danger">{error}</p>}
                     {!loading && !error && products.length === 0 && <p className="text-center">No products found.</p>}
                     {!loading && !error && products.slice().sort((first, second) => second.rating - first.rating).slice(0, 8).map((product) => (
@@ -58,7 +60,8 @@ const PopProductSection = ({ products: homeProducts, loading: homeLoading, error
                             <ProductCard product={product} />
                         </Col>
                     ))}
-                </Row>
+                    </Row>
+                )}
                 
             </Container>
         </>

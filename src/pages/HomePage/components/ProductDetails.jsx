@@ -4,11 +4,12 @@ import { CiShoppingCart } from "react-icons/ci";
 import { FaEye } from "react-icons/fa";
 import { Link } from "react-router";
 import { useCart } from '../../../context/useCart';
+import { FeaturedProductSkeleton } from '../../../components/ui/SkeletonLoader';
 
 const ProductDetails = ({ product, products = [], loading, error, fallbackImage }) => {
     const { addToCart } = useCart();
     if (loading) {
-        return <p className="text-center my-5">Loading featured product...</p>;
+        return <FeaturedProductSkeleton />;
     }
 
     if (error) {
